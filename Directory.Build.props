@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Authors>Anıl Düz</Authors>
+    <Copyright>Copyright (c) 2026 Anıl Düz</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Anilduz/Contractual</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Anilduz/Contractual</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>microsoft-extensions-ai;ichatclient;iembeddinggenerator;llm;ai;contract-testing;conformance;testing;provider</PackageTags>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IsPackable)' != 'false'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

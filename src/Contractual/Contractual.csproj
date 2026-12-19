@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <Description>Contract tests for IChatClient and IEmbeddingGenerator implementations (Microsoft.Extensions.AI). One call checks cancellation, streaming, usage, tool-call ids, input mutation, GetService, concurrency and more against your provider, and returns a report you can assert on in any test framework.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Lowest supported abstractions, so the kit runs next to adapters built for 10.x as well as 11.x. -->
+    <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.3.0" />
+    <!-- 10.3.0 pulls a System.Text.Json with known advisories; pin the patched build. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+  </ItemGroup>
+</Project>

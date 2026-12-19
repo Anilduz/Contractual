@@ -1,0 +1,31 @@
+name: Publish to NuGet
+
+# Push a tag such as v0.1.0 to publish that version.
+# Needs the repository secret NUGET_API_KEY.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Version from tag
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then v="${GITHUB_REF_NAME#v}"; else v="$(grep -oPm1 '(?<=<Version>)[^<]+' Directory.Build.props)"; fi
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - run: dotnet test Contractual.slnx -c Release
+      - run: dotnet pack src/Contractual -c Release -o artifacts -p:Version=$VERSION
+      - name: Push
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then echo "::error::Add the NUGET_API_KEY repository secret first"; exit 1; fi
+          dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

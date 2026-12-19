@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - run: dotnet test Contractual.slnx -c Release
+      - name: Real adapters against local stub servers (Microsoft.Extensions.AI 11)
+        run: dotnet run --project samples/RealAdapters -c Release -- --markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: Real adapters against local stub servers (Microsoft.Extensions.AI 10)
+        run: dotnet run --project samples/RealAdapters.Meai10 -c Release -- --markdown >> "$GITHUB_STEP_SUMMARY"
+      - run: dotnet pack src/Contractual -c Release -o artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: artifacts/*.nupkg
