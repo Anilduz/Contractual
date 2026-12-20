@@ -1,7 +1,8 @@
 name: Publish to NuGet
 
 # Push a tag such as v0.1.0 to publish that version.
-# Needs the repository secret NUGET_API_KEY.
+# Uses nuget.org Trusted Publishing (no stored API key): needs a trusted publishing policy on nuget.org
+# for this repository and publish.yml, and the repository secret NUGET_USER (your nuget.org profile name).
 on:
   push:
     tags: ['v*']
@@ -10,6 +11,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets NuGet/login exchange a GitHub OIDC token for a short-lived NuGet key
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -23,9 +27,10 @@ jobs:
           echo "VERSION=$v" >> "$GITHUB_ENV"
       - run: dotnet test Contractual.slnx -c Release
       - run: dotnet pack src/Contractual -c Release -o artifacts -p:Version=$VERSION
+      - name: NuGet login (OIDC to temporary API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
       - name: Push
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: |
-          if [ -z "$NUGET_API_KEY" ]; then echo "::error::Add the NUGET_API_KEY repository secret first"; exit 1; fi
-          dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
