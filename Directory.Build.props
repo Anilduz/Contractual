@@ -10,10 +10,12 @@
     <PackageProjectUrl>https://github.com/Anilduz/Contractual</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Anilduz/Contractual</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageTags>microsoft-extensions-ai;ichatclient;iembeddinggenerator;llm;ai;contract-testing;conformance;testing;provider</PackageTags>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
   </PropertyGroup>
   <ItemGroup Condition="'$(IsPackable)' != 'false'">
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" />
+    <None Include="$(MSBuildThisFileDirectory)assets/contractual.png" Pack="true" PackagePath="\icon.png" Visible="false" />
   </ItemGroup>
 </Project>

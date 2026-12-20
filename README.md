@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/Anilduz/Contractual/main/assets/contractual.png" width="120" alt="Contractual logo"></p>
+
 # Contractual
 
 **Contract tests for `IChatClient` and `IEmbeddingGenerator` implementations.**
