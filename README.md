@@ -4,7 +4,7 @@
 
 **Contract tests for `IChatClient` and `IEmbeddingGenerator` implementations.**
 
-**Documentation:** [docs.anilduz.com/contractual](https://docs.anilduz.com/contractual/)
+**Documentation:** [anilduz.com/docs/contractual](https://anilduz.com/docs/contractual/)
 
 [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai) gives .NET one interface for every model provider. There are now dozens of adapters: official ones, community SDKs, and in-house wrappers around company gateways. The interface is easy to implement and easy to get subtly wrong. A broken adapter can ignore a cancelled token, merge streamed tool-call fragments badly, drop `MaxOutputTokens`, mutate the caller's `ChatOptions`, or throw from `GetService`. Problems like these only show up in production, under the middleware that depends on them.
 
@@ -120,7 +120,7 @@ dotnet run --project samples/RealAdapters
 
 ## Türkçe
 
-Türkçe özet ve kurulum: [docs.anilduz.com/contractual/turkce.html](https://docs.anilduz.com/contractual/turkce.html)
+Türkçe özet ve kurulum: [anilduz.com/docs/contractual/turkce.html](https://anilduz.com/docs/contractual/turkce.html)
 
 **Contractual**, `IChatClient` ve `IEmbeddingGenerator` (Microsoft.Extensions.AI) uygulamaları için hazır bir sözleşme testi kitidir. Tek satırla 17 sohbet ve 9 embedding kontrolü çalıştırır. Kontroller şunları kapsar: iptal edilmiş token'a uyma, streaming'in tek mesaj olarak birleşmesi, tool çağrısı ID'leri, `MaxOutputTokens`, kullanıcının `ChatOptions` nesnesinin değiştirilmemesi, `GetService` sözleşmesi, eşzamanlı istekler ve batch sırası. Sonuçlar her test framework'ünde kullanılabilen bir rapor olarak döner.
 
